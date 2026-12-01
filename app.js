@@ -11,16 +11,16 @@ const auth = new JWT({
 const calendar = google.calendar({ version: "v3", auth });
 const calendarId = "support@joelmo.dev";
 
-async function criarEvento() {
-  const inicio = new Date();
-  const fim = new Date(inicio.getTime() + 5 * 60 * 1000);
+async function createEvent() {
+  const startDate = new Date();
+  const fim = new Date(startDate.getTime() + 5 * 60 * 1000);
   const res = await calendar.events.insert({
     calendarId,
     sendUpdates: "none",
     requestBody: {
       summary: "Processar pedido",
       description: "Quais são os primeiros 10 diigtos de pi",
-      start: { dateTime: inicio.toISOString() },
+      start: { dateTime: startDate.toISOString() },
       end: { dateTime: fim.toISOString() },
     },
   });
@@ -35,6 +35,6 @@ async function apagarEvento(eventId) {
   });
 }
 
-criarEvento()
-  .then((id) => console.log("criado:", id))
-  .catch((e) => console.error("ERRO:", e.response?.data || e.message || e));
+createEvent()
+  .then((id) => console.log("Created:", id))
+  .catch((e) => console.error("Error:", e.response?.data || e.message || e));
